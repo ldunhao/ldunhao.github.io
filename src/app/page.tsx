@@ -1,24 +1,32 @@
 'use client';
 
 import { Slide } from 'react-awesome-reveal';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa'
 import BackgroundImage from '@/assets/background_home.jpg';
 
 export default function Home() {
   return (
     <div>
       <section className="flex justify-around items-center bg-graphite-dark h-screen">
-        <Slide className="h-1/2 w-6/12 ml-5">
-          {/* <Slide className="text-5xl text-white mb-2" duration={1000}>
-            Lucas Dunhão
+        <div className="h-1/2 w-6/12 ml-5 flex flex-col justify-between items-start">
+          <Slide className="w-11/12">
+            <p className="text-6xl text-white text-start font-bold">
+              A developer passionate about new challenges and focused on using <strong className="animate-pulse text-blue-light">technology</strong> to make a positive impact on people&apos;s lives. 
+            </p>
           </Slide>
-          <Slide className="text-4xl text-white mb-4" duration={1500}>
-            Software Developer
-          </Slide> */}
 
-          <p className="text-6xl text-white text-justify font-bold">
-            A developer passionate about new challenges and focused on using <strong className="animate-pulse text-blue-light">technology</strong> to make a positive impact on people&apos;s lives. 
-          </p>
-        </Slide>
+          <div className="w-32 flex flex-row items-center justify-between">
+            <a href="https://github.com/ldunhao" target="_blank">
+              <FaGithub size={24} color="#4B8BC7"/>
+            </a>
+            <a href="https://linkedin.com/in/ldunhao" target="_blank">
+              <FaLinkedin size={24} color="#4B8BC7"/>
+            </a>
+            <a href="https://instagram.com/ldunhao" target="_blank">
+              <FaInstagram size={24} color="#4B8BC7"/>
+            </a>
+          </div>
+        </div>
 
         <div 
           className="h-1/2 w-2/6 bg-cover bg-center"
