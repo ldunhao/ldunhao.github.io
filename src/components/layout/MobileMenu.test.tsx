@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
@@ -53,7 +53,9 @@ describe('MobileMenu (T7–T10)', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     const scrollMock = Element.prototype.scrollIntoView as ReturnType<typeof import('vitest').vi.fn>
-    expect(scrollMock).toHaveBeenCalledTimes(1)
+    await waitFor(() => {
+      expect(scrollMock).toHaveBeenCalledTimes(1)
+    })
     expect(scrollMock.mock.instances[0]).toBe(document.getElementById('projects'))
 
     scrollMock.mockClear()
@@ -72,7 +74,7 @@ describe('MobileMenu (T7–T10)', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'Dev Setup & Toolkit' }),
+      await screen.findByRole('heading', { name: 'Dev Setup & Toolkit' }),
     ).toBeInTheDocument()
   })
 
