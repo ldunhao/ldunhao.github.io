@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
@@ -14,7 +14,9 @@ describe('AppRoutes smoke (T1)', () => {
       </LanguageProvider>,
     )
 
-    expect(screen.getByRole('link', { name: 'ld.' })).toBeInTheDocument()
+    expect(
+      within(screen.getByRole('banner')).getByRole('link', { name: 'ld.' }),
+    ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: 'Lucas Dunhão' }),
     ).toBeInTheDocument()

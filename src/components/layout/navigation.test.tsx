@@ -137,7 +137,7 @@ describe('Navigation and header (T11–T15b, T23 header)', () => {
     ).toBeInTheDocument()
 
     await user.click(
-      screen.getByRole('link', { name: 'Explorar Dev Setup →' }),
+      screen.getAllByRole('link', { name: 'Explorar Dev Setup →' })[0],
     )
     expect(
       screen.getByRole('heading', { name: 'Dev Setup & Toolkit' }),

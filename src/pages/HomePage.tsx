@@ -1,15 +1,19 @@
 import { About } from '@/components/home/About'
+import { Contact } from '@/components/home/Contact'
 import { Hero } from '@/components/home/Hero'
-import { SECTION_IDS } from '@/data/sections'
+import { Projects } from '@/components/home/Projects'
+import { SetupTeaser } from '@/components/home/SetupTeaser'
+import { HomeFooter } from '@/components/layout/HomeFooter'
 
 export function HomePage() {
   return (
     <div>
       <Hero />
       <About />
-      <section id={SECTION_IDS.projects} />
-      <section id={SECTION_IDS.setup} />
-      <section id={SECTION_IDS.contact} />
+      <Projects />
+      <SetupTeaser />
+      <Contact />
+      <HomeFooter />
     </div>
   )
 }
