@@ -189,6 +189,8 @@ export const en: Dictionary = {
     closeMenu: 'Close menu',
     menuTitle: 'Navigation',
     close: 'Close',
+    breadcrumb: 'Breadcrumb',
+    bundleRegion: 'Selected bundle',
     search: 'Search setup catalog',
     selectForBundle: (name: string) => `Select ${name} for bundle`,
     packageFiles: 'Package files',

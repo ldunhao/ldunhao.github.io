@@ -16,7 +16,7 @@ export function SetupHero() {
       <div className="mx-auto flex max-w-content flex-col gap-6 px-5 lg:px-6">
         <div className="flex flex-wrap items-center gap-3">
           <nav
-            aria-label="Breadcrumb"
+            aria-label={t.a11y.breadcrumb}
             className="flex items-center gap-2 font-mono text-xs leading-4 text-fg/56"
           >
             <Link to="/" className="hover:text-accent">

@@ -71,7 +71,7 @@ export function OrcaCard({
 
       <div className="flex flex-col gap-3 border-t border-fg/10 pt-4 lg:flex-row lg:items-center lg:justify-between">
         {item.installCommand && (
-          <code className="break-all font-mono text-xs leading-5 text-fg/84">
+          <code className="break-words font-mono text-xs leading-5 text-fg/84">
             <span className="text-accent">$ </span>
             {item.installCommand}
           </code>

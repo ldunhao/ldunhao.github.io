@@ -219,13 +219,17 @@ describe('SetupPage (T14, T21, T27–T31, T38, T50)', () => {
 
     await user.click(orcaCheckbox)
     await user.click(devFlowCheckbox)
+    const copyBundleButton = screen.getByRole('button', {
+      name: 'Copiar bundle',
+    })
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Copiar bundle' }))
+      fireEvent.click(copyBundleButton)
       await Promise.resolve()
     })
     expect(writeText).toHaveBeenLastCalledWith(
       'npx ldunhao@latest add orca-dev-flow-bots dev-flow',
     )
+    expect(copyBundleButton).toHaveTextContent('Copiado ✓')
 
     await user.click(screen.getByRole('button', { name: 'Limpar' }))
     expect(

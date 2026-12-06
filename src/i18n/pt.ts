@@ -187,6 +187,8 @@ export const pt = {
     closeMenu: 'Fechar menu',
     menuTitle: 'Navegação',
     close: 'Fechar',
+    breadcrumb: 'Navegação estrutural',
+    bundleRegion: 'Bundle selecionado',
     search: 'Buscar no catálogo de setup',
     selectForBundle: (name: string) => `Selecionar ${name} para o bundle`,
     packageFiles: 'Arquivos do pacote',

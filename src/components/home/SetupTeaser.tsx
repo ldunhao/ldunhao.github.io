@@ -53,7 +53,7 @@ export function SetupTeaser() {
         >
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-fg/10 bg-bg/60 px-3.5 py-2.5">
-              <code className="min-w-0 break-all text-xs leading-5 text-fg">
+              <code className="min-w-0 break-words text-xs leading-5 text-fg">
                 <span className="text-accent">$ </span>
                 {profile.teaser.npxCommand}
               </code>

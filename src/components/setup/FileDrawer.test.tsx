@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { setupItems } from '@/data/setup'
 import { LanguageProvider } from '@/i18n/LanguageProvider'
+import { toNumberedLines } from '@/lib/lines'
 import * as packageFiles from '@/lib/packageFiles'
 import { SetupPage } from '@/pages/SetupPage'
 import { FileDrawer } from './FileDrawer'
@@ -96,8 +97,15 @@ describe('FileDrawer (T42–T46, T48 drawer, T49)', () => {
       expect(copyContentBtn).toBeEnabled()
     })
     const codeView = within(dialog).getByTestId('drawer-code-view')
-    expect(codeView.textContent).toContain('01')
-    expect(codeView.textContent).toContain('#!/')
+    const expectedLines = toNumberedLines(expectedRaw)
+    const renderedSpans = Array.from(codeView.querySelectorAll('pre span')).map(
+      (el) => el.textContent ?? '',
+    )
+    expect(renderedSpans).toHaveLength(expectedLines.length * 2)
+    expectedLines.forEach((line, index) => {
+      expect(renderedSpans[index * 2]).toBe(line.n)
+      expect(renderedSpans[index * 2 + 1]).toBe(line.text || ' ')
+    })
 
     await act(async () => {
       fireEvent.click(within(dialog).getByRole('button', { name: 'Copiar path' }))
@@ -112,6 +120,14 @@ describe('FileDrawer (T42–T46, T48 drawer, T49)', () => {
       await Promise.resolve()
     })
     expect(writeText).toHaveBeenLastCalledWith(expectedRaw)
+    expect(copyContentBtn).toHaveTextContent('Copiado ✓')
+
+    await user.click(within(dialog).getByRole('option', { name: 'README.md' }))
+    expect(
+      within(dialog).getByRole('button', {
+        name: 'Copiar conteúdo do arquivo',
+      }),
+    ).toHaveTextContent('Copiar conteúdo do arquivo')
   })
 
   it('resets selected path immediately when switching from Orca to dev-flow (T44b)', async () => {

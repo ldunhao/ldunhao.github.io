@@ -19,7 +19,7 @@ export function BundleBar({ selection, onClear }: BundleBarProps) {
   return (
     <div
       role="region"
-      aria-label={t.setup.bundle.copy}
+      aria-label={t.a11y.bundleRegion}
       className="fixed bottom-4 left-1/2 z-30 w-[calc(100%-40px)] max-w-[350px] -translate-x-1/2 rounded-lg border border-accent/32 bg-bg/88 px-4 py-3 shadow-[0_12px_40px_color-mix(in_srgb,var(--color-bg)_75%,transparent)] backdrop-blur-[20px] lg:max-w-[1020px] lg:px-5 lg:py-3.5"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">

@@ -62,7 +62,7 @@ export function CatalogCard({
 
             {item.installCommand && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-fg/10 bg-bg/60 px-3 py-2">
-                <code className="min-w-0 break-all font-mono text-xs leading-5 text-fg/88">
+                <code className="min-w-0 break-words font-mono text-xs leading-5 text-fg/88">
                   <span className="text-accent">$ </span>
                   {item.installCommand}
                 </code>

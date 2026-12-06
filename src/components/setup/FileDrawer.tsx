@@ -76,6 +76,7 @@ function FileDrawerBody({ item, onClose }: FileDrawerBodyProps) {
           </code>
         </div>
         <CopyButton
+          key={`path:${activeFile?.path ?? selectedPath}`}
           text={fullDisplayPath}
           label={t.setup.drawer.copyPath}
           variant="ghost"
@@ -93,6 +94,7 @@ function FileDrawerBody({ item, onClose }: FileDrawerBodyProps) {
       <div className="flex flex-col gap-3 border-t border-fg/10 bg-bg/90 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CopyButton
+            key={`content:${activeFile?.path ?? selectedPath}`}
             text={content}
             label={t.setup.drawer.copyContent}
             variant="primary"
@@ -109,7 +111,7 @@ function FileDrawerBody({ item, onClose }: FileDrawerBodyProps) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs leading-4 text-fg/64">
-          <code className="break-all">
+          <code className="break-words">
             <span className="text-accent">$ </span>
             {`npx ldunhao@latest add ${pkg}`}
           </code>
