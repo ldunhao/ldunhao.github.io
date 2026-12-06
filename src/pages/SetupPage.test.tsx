@@ -170,4 +170,78 @@ describe('SetupPage (T14, T21, T27–T31, T38, T50)', () => {
       screen.getByRole('heading', { name: 'Lucas Dunhão' }),
     ).toBeInTheDocument()
   })
+
+  it('manages multi-select bundle order, deselect, clear, copy and no persistence (T33–T37, T39)', async () => {
+    const user = userEvent.setup()
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    })
+
+    const { unmount } = renderSetup()
+
+    expect(
+      screen.queryByRole('button', { name: 'Copiar bundle' }),
+    ).not.toBeInTheDocument()
+
+    const devFlowCheckbox = screen.getByRole('checkbox', {
+      name: 'Selecionar dev-flow para o bundle',
+    })
+    const orcaCheckbox = screen.getByRole('checkbox', {
+      name: 'Selecionar orca-dev-flow-bots para o bundle',
+    })
+
+    await user.click(devFlowCheckbox)
+    await user.click(orcaCheckbox)
+
+    expect(devFlowCheckbox).toHaveAttribute('aria-checked', 'true')
+    expect(orcaCheckbox).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByText('2 selecionado(s)')).toBeInTheDocument()
+    const devFlowCard = screen
+      .getByRole('heading', { name: 'dev-flow' })
+      .closest('article')!
+    expect(
+      within(devFlowCard).getByText('Selecionado no bundle'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByTitle('$ npx ldunhao@latest add dev-flow orca-dev-flow-bots'),
+    ).toBeInTheDocument()
+
+    await user.click(devFlowCheckbox)
+    expect(
+      screen.getByTitle('$ npx ldunhao@latest add orca-dev-flow-bots'),
+    ).toBeInTheDocument()
+    await user.click(orcaCheckbox)
+    expect(
+      screen.queryByRole('button', { name: 'Copiar bundle' }),
+    ).not.toBeInTheDocument()
+
+    await user.click(orcaCheckbox)
+    await user.click(devFlowCheckbox)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copiar bundle' }))
+      await Promise.resolve()
+    })
+    expect(writeText).toHaveBeenLastCalledWith(
+      'npx ldunhao@latest add orca-dev-flow-bots dev-flow',
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Limpar' }))
+    expect(
+      screen.queryByRole('button', { name: 'Copiar bundle' }),
+    ).not.toBeInTheDocument()
+    expect(devFlowCheckbox).toHaveAttribute('aria-checked', 'false')
+    expect(orcaCheckbox).toHaveAttribute('aria-checked', 'false')
+
+    await user.click(devFlowCheckbox)
+    unmount()
+
+    renderSetup()
+    expect(
+      screen.queryByRole('button', { name: 'Copiar bundle' }),
+    ).not.toBeInTheDocument()
+    const storedKeys = Object.keys(localStorage).filter((k) => k !== 'ld.lang')
+    expect(storedKeys).toEqual([])
+  })
 })

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Reveal } from '@/components/common/Reveal'
 import { SetupFooter } from '@/components/layout/SetupFooter'
+import { BundleBar } from '@/components/setup/BundleBar'
 import { CatalogCard } from '@/components/setup/CatalogCard'
 import { EmptyState } from '@/components/setup/EmptyState'
 import { FilterBar } from '@/components/setup/FilterBar'
@@ -10,6 +11,7 @@ import { setupItems, type SetupItem, type SetupItemId } from '@/data/setup'
 import { useT } from '@/i18n/useT'
 import { toggleSelection } from '@/lib/bundle'
 import { countByFilter, filterItems, type Filter } from '@/lib/setupFilter'
+import { cn } from '@/lib/utils'
 
 export function SetupPage() {
   const { t } = useT()
@@ -41,7 +43,7 @@ export function SetupPage() {
   }
 
   return (
-    <div>
+    <div className={cn(selection.length > 0 && 'pb-32 lg:pb-24')}>
       <SetupHero />
       <FilterBar
         filter={filter}
@@ -93,6 +95,7 @@ export function SetupPage() {
       )}
 
       <SetupFooter />
+      <BundleBar selection={selection} onClear={() => setSelection([])} />
     </div>
   )
 }
