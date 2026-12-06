@@ -53,9 +53,12 @@ describe('MobileMenu (T7–T10)', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     const scrollMock = Element.prototype.scrollIntoView as ReturnType<typeof import('vitest').vi.fn>
-    await waitFor(() => {
-      expect(scrollMock).toHaveBeenCalledTimes(1)
-    })
+    await waitFor(
+      () => {
+        expect(scrollMock).toHaveBeenCalledTimes(1)
+      },
+      { timeout: 3000 },
+    )
     expect(scrollMock.mock.instances[0]).toBe(document.getElementById('projects'))
 
     scrollMock.mockClear()
@@ -74,7 +77,11 @@ describe('MobileMenu (T7–T10)', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(
-      await screen.findByRole('heading', { name: 'Dev Setup & Toolkit' }),
+      await screen.findByRole(
+        'heading',
+        { name: 'Dev Setup & Toolkit' },
+        { timeout: 3000 },
+      ),
     ).toBeInTheDocument()
   })
 

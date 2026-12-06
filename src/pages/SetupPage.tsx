@@ -4,6 +4,7 @@ import { SetupFooter } from '@/components/layout/SetupFooter'
 import { BundleBar } from '@/components/setup/BundleBar'
 import { CatalogCard } from '@/components/setup/CatalogCard'
 import { EmptyState } from '@/components/setup/EmptyState'
+import { FileDrawer } from '@/components/setup/FileDrawer'
 import { FilterBar } from '@/components/setup/FilterBar'
 import { OrcaCard } from '@/components/setup/OrcaCard'
 import { SetupHero } from '@/components/setup/SetupHero'
@@ -18,6 +19,7 @@ export function SetupPage() {
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [selection, setSelection] = useState<SetupItemId[]>([])
+  const [drawerItem, setDrawerItem] = useState<SetupItem | null>(null)
 
   const counts = useMemo(() => countByFilter(setupItems), [])
 
@@ -38,8 +40,10 @@ export function SetupPage() {
     setSelection((prev) => toggleSelection(prev, id, setupItems))
   }
 
-  const handleOpenDrawer = () => {
-    // Wired in Step 12
+  const handleOpenDrawer = (item: SetupItem) => {
+    if (item.package) {
+      setDrawerItem(item)
+    }
   }
 
   return (
@@ -63,7 +67,7 @@ export function SetupPage() {
                 item={orcaItem}
                 selected={selection.includes(orcaItem.id)}
                 onToggle={() => handleToggle(orcaItem.id)}
-                onOpenDrawer={handleOpenDrawer}
+                onOpenDrawer={() => handleOpenDrawer(orcaItem)}
               />
             </Reveal>
           )}
@@ -85,7 +89,7 @@ export function SetupPage() {
                     item={item}
                     selected={selection.includes(item.id)}
                     onToggle={() => handleToggle(item.id)}
-                    onOpenDrawer={handleOpenDrawer}
+                    onOpenDrawer={() => handleOpenDrawer(item)}
                   />
                 ))}
               </div>
@@ -96,6 +100,7 @@ export function SetupPage() {
 
       <SetupFooter />
       <BundleBar selection={selection} onClear={() => setSelection([])} />
+      <FileDrawer item={drawerItem} onClose={() => setDrawerItem(null)} />
     </div>
   )
 }
