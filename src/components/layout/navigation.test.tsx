@@ -135,6 +135,13 @@ describe('Navigation and header (T11–T15b, T23 header)', () => {
     expect(
       screen.getByRole('heading', { name: 'Lucas Dunhão' }),
     ).toBeInTheDocument()
+
+    await user.click(
+      screen.getByRole('link', { name: 'Explorar Dev Setup →' }),
+    )
+    expect(
+      screen.getByRole('heading', { name: 'Dev Setup & Toolkit' }),
+    ).toBeInTheDocument()
   })
 
   it('renders 404 in PT and EN and navigates back to Home (T15)', async () => {
