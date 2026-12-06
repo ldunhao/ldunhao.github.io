@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#09090B" />
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#F4F4F5" stroke-opacity="0.14" stroke-width="2" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="'Space Grotesk', ui-sans-serif, system-ui, sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-0.03em"
+    fill="#F4F4F5"
+  >ld<tspan fill="#A78BFA">.</tspan></text>
+</svg>
