@@ -12,6 +12,7 @@ import {
 import { useTypedCount } from '@/hooks/useTypedCount'
 import { useT } from '@/i18n/useT'
 import { sliceLines, totalChars } from '@/lib/typing'
+import { cn } from '@/lib/utils'
 
 const toneClass: Record<Tone, string> = {
   prompt: 'text-accent',
@@ -119,7 +120,13 @@ export function HeroTerminal() {
                 )}
               </span>
               {isNpxLine && (
-                <Chip tone="accent" className="px-2 py-0.5 text-[11px]">
+                <Chip
+                  tone="accent"
+                  className={cn(
+                    'px-2 py-0.5 text-[11px]',
+                    !reduced && typedCount < end && 'invisible',
+                  )}
+                >
                   {t.common.cliSoon}
                 </Chip>
               )}

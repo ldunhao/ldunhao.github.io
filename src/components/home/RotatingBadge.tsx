@@ -26,16 +26,18 @@ export function RotatingBadge() {
   const activeItem = reduced ? items[items.length - 1] : items[index]
 
   return (
-    <div className="inline-flex max-w-full items-center gap-2 rounded-pill border border-accent/26 bg-primary/35 px-3.5 py-1.5 font-mono text-xs leading-4 font-medium">
-      <span className="text-fg">{t.home.hero.badgeRole}</span>
-      <span aria-hidden="true" className="text-fg/42">
+    <div className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-pill border border-accent/26 bg-primary/35 px-3 py-1.5 font-mono text-[11px] leading-4 font-medium sm:flex-nowrap sm:gap-x-2 sm:px-3.5 sm:text-xs">
+      <span className="shrink-0 whitespace-nowrap text-fg">
+        {t.home.hero.badgeRole}
+      </span>
+      <span aria-hidden="true" className="shrink-0 text-fg/42">
         ·
       </span>
       <span className="sr-only">{items.join(', ')}</span>
       <span
         aria-live="off"
         data-testid="rotating-competency"
-        className="relative inline-flex min-w-[140px] items-center overflow-hidden text-accent"
+        className="relative inline-flex min-w-[132px] items-center overflow-hidden whitespace-nowrap text-accent sm:min-w-[148px]"
       >
         {reduced ? (
           <span>{activeItem}</span>

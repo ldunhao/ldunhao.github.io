@@ -38,7 +38,9 @@ export function TerminalCard({
         </div>
         {status && <div className="shrink-0">{status}</div>}
       </div>
-      <div className="p-5 font-mono text-[13px] leading-tight">{children}</div>
+      <div className="p-3.5 font-mono text-[11px] leading-tight sm:p-5 sm:text-[13px]">
+        {children}
+      </div>
     </div>
   )
 }

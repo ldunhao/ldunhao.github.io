@@ -28,12 +28,14 @@ describe('HeroTerminal (T23 terminal, T25)', () => {
 
     expect(sr.textContent).toContain('"role": "Engenheiro de Software",')
     expect(visibleTypedText(typed)).not.toContain('cat profile.json')
+    expect(screen.getByText('CLI em breve')).toHaveClass('invisible')
 
     act(() => {
       vi.runAllTimers()
     })
     expect(visibleTypedText(typed)).toContain('"role": "Engenheiro de Software",')
     expect(visibleTypedText(typed)).toContain('↳ 6 bots Orca · agent skills')
+    expect(screen.getByText('CLI em breve')).not.toHaveClass('invisible')
 
     act(() => {
       fireEvent.click(screen.getByRole('button', { name: 'EN' }))
